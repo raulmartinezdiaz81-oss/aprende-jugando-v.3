@@ -91,7 +91,7 @@ window.ASIGNATURAS_MODULOS.valencia = {
       title: "🎒 Material escolar y clase (L'escola)",
       practiceMode: 'vocab',
       items: [
-        { es: 'El colegio', va: 'el col·legi / l’escola' },
+        { es: 'El colegio / Escuela', va: 'el col·legi / l’escola' },
         { es: 'Fichero / Agenda / Carpeta', va: 'fitxer / agenda / carpeta' },
         { es: 'Sacapuntas / Goma de borrar', va: "maquineta / goma d'esborrar" },
         { es: 'Bolígrafo / Lápiz / Rotulador', va: 'bolígraf / llapis / retolador' },
@@ -136,6 +136,8 @@ window.ASIGNATURAS_MODULOS.valencia = {
         { es: 'Vaca (leche)', va: 'la vaca (la llet)' },
         { es: 'Cerdo (pocilga)', va: 'el porc (la porquera)' },
         { es: 'Avestruz (corre, no vuela)', va: "l'estruç (corre fins a 89 km/h)" },
+        { es: 'Pájaro / Pez', va: 'ocell / peix' },
+        { es: 'León / Tigre', va: 'lleó / tigre' },
         { es: 'Paloma / Burro', va: "el colom / l'ase" },
         { es: 'Ladrar / Maullar', va: 'lladrar / maular' }
       ]
@@ -163,11 +165,26 @@ window.ASIGNATURAS_MODULOS.valencia = {
         { es: 'El padre / La madre', va: 'el pare / la mare' },
         { es: 'El hermano / La hermana', va: 'el germà / la germana' },
         { es: 'El abuelo / La abuela', va: 'l’avi / l’àvia' },
+        { es: 'Tío / Tía', va: 'tio / tia' },
+        { es: 'Primo / Prima', va: 'cosí / cosina' },
+        { es: 'Hijo / Hija', va: 'fill / filla' },
         { es: 'La cocina / El comedor', va: 'la cuina / el menjador' },
         { es: 'La habitación / El baño', va: "l'habitació / el bany" },
         { es: 'El balcón / La terraza', va: 'el balcó / la terrassa' },
         { es: 'La puerta / La ventana', va: 'la porta / la finestra' },
         { es: 'La silla / La cama', va: 'la cadira / el llit' }
+      ]
+    },
+    colors: {
+      label: '🎨 Colors',
+      title: '🎨 Colors en valencià (Els colors)',
+      practiceMode: 'vocab',
+      items: [
+        { es: 'Rojo / Azul', va: 'roig / blau' },
+        { es: 'Verde / Amarillo', va: 'verd / groc' },
+        { es: 'Blanco / Negro', va: 'blanc / negre' },
+        { es: 'Gris / Marrón', va: 'gris / marró' },
+        { es: 'Rosa / Morado', va: 'rosa / violeta' }
       ]
     },
     cultura: {
@@ -293,7 +310,14 @@ window.ASIGNATURAS_MODULOS.valencia = {
         { q: 'Com es diu "cajón" en valencià?', ok: 'calaix', bad: ['ratolí', 'gimnàs', 'menjador'], e: '"Cajón" en valencià és "calaix".' },
         { q: 'Com es diu "diccionario" en valencià?', ok: 'diccionari', bad: ['llibre', 'quadern', 'fitxer'], e: '"Diccionario" en valencià és "diccionari".' },
         { q: 'Com es diu "fichero" en valencià?', ok: 'fitxer', bad: ['carpeta', 'agenda', 'quadern'], e: '"Fichero" en valencià és "fitxer".' },
-        { q: 'Com es diu "goma de borrar" en valencià?', ok: "goma d'esborrar", bad: ['maquineta', 'pegament', 'borrador'], e: '"Goma de borrar" en valencià és "goma d\'esborrar".' }
+        { q: 'Com es diu "goma de borrar" en valencià?', ok: "goma d'esborrar", bad: ['maquineta', 'pegament', 'borrador'], e: '"Goma de borrar" en valencià és "goma d\'esborrar".' },
+        { q: 'Com es diu "Nosotros" en valencià?', ok: 'Nosaltres', bad: ['Vosaltres', 'Ells', 'Jo'], e: 'Nosotros en valencià és "Nosaltres".' },
+        { q: 'Com es diu "Yo" en valencià?', ok: 'Jo', bad: ['Tu', 'Ell', 'Nosaltres'], e: 'Yo en valencià es "Jo".' },
+        { q: 'Com es diu "Ellos" en valencià?', ok: 'Ells', bad: ['Elles', 'Nosaltres', 'Vosaltres'], e: 'Ellos en valencià es "Ells".' },
+        { q: 'Quin és el plural de "gos"?', ok: 'gossos', bad: ['goses', 'goss', 'gosos'], e: 'El plural de "gos" és "gossos".' },
+        { q: 'Quin és el plural de "xic"?', ok: 'xics', bad: ['xiques', 'xicses', 'xicsos'], e: 'El plural de "xic" és "xics".' },
+        { q: 'Què significa "Adéu"?', ok: 'Adiós', bad: ['Hola', 'Gracias', 'Buenas tardes'], e: '"Adéu" significa Adiós.' },
+        { q: 'Com es diu "Amigo" en valencià?', ok: 'Amic', bad: ['Germà', 'Veí', 'Company'], e: 'Amigo en valencià és "Amic".' }
       ];
       const v = pick(vocab);
       const opts = shuffle([v.ok, v.bad[0], v.bad[1], v.bad[2]]);
