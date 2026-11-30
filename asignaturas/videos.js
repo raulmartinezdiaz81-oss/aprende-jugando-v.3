@@ -58,5 +58,23 @@ window.ASIGNATURAS_VIDEOS = {
       title: 'Els ARTICLES | gramàtica | vídeos educatius',
       blockKey: 'articles'
     }
+  ],
+
+  cmedio: [
+    {
+      id: '5hOBFMX_JPE',
+      label: '🦴 Vertebrados e invertebrados',
+      title: 'Animales vertebrados e invertebrados | Happy Learning Español',
+      blockKey: 'vertebrados'
+    }
+  ],
+
+  cmedi: [
+    {
+      id: 'SiomuECToms',
+      label: '🦴 Vertebrats i invertebrats',
+      title: 'Animals vertebrats i invertebrats | Happy Learning Català',
+      blockKey: 'vertebrats'
+    }
   ]
 };
