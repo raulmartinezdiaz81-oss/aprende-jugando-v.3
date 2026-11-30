@@ -10,7 +10,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
   const SUBJECT_ORDER = [
     'mates', 'lengua', 'valencia', 'ingles', 'lectura',
-    'cmedio', 'musica', 'plastica', 'efisica', 'religion'
+    'cmedio', 'cmedi', 'musica', 'plastica', 'efisica', 'religion'
   ];
 
   const MODULES = window.ASIGNATURAS_MODULOS || {};
@@ -32,28 +32,53 @@ document.addEventListener('DOMContentLoaded', function () {
   ];
 
   function getQuestionForSubject(subjId) {
-    const mod = MODULES[subjId];
-    if (!mod) return null;
+  const mod = MODULES[subjId];
+  if (!mod) return null;
 
-    if (typeof mod.generateQuestion === 'function') {
-      return mod.generateQuestion(state);
+  if (typeof mod.generateQuestion === 'function') {
+    const qObj = mod.generateQuestion(state);
+    if (
+      qObj &&
+      state.playMode === 'subject' &&
+      state.currentSubject === subjId &&
+      state.selectedTopic &&
+      state.selectedTopic !== 'TODOS' &&
+      qObj.topic &&
+      qObj.topic !== state.selectedTopic
+    ) {
+      return null;
     }
-
-    const list = mod.questions || [];
-    const { pick, shuffle } = window.APP_UTILS;
-    const item = pick(list);
-    const correctText = item.o[item.a];
-    const shuffledOpts = shuffle(item.o);
-    return {
-      subject: subjId,
-      type: 'choice',
-      topic: item.t,
-      q: item.q,
-      options: shuffledOpts,
-      answer: shuffledOpts.indexOf(correctText),
-      explanation: item.e
-    };
+    return qObj;
   }
+
+  let list = mod.questions || [];
+  if (
+    state.playMode === 'subject' &&
+    state.currentSubject === subjId &&
+    state.selectedTopic &&
+    state.selectedTopic !== 'TODOS'
+  ) {
+    const filtered = list.filter(function (item) {
+      return item.t === state.selectedTopic;
+    });
+    if (filtered.length > 0) list = filtered;
+  }
+
+  if (!list.length) return null;
+  const { pick, shuffle } = window.APP_UTILS;
+  const item = pick(list);
+  const correctText = item.o[item.a];
+  const shuffledOpts = shuffle(item.o);
+  return {
+    subject: subjId,
+    type: 'choice',
+    topic: item.t,
+    q: item.q,
+    options: shuffledOpts,
+    answer: shuffledOpts.indexOf(correctText),
+    explanation: item.e
+  };
+}
 
   /* =======================================================================
      ESTADO PERSISTENTE Y PERFIL
@@ -86,7 +111,7 @@ document.addEventListener('DOMContentLoaded', function () {
     currentSubject: 'mates',
     matesMode: 'suma',
     selectedMatesTable: 'all',
-    valenciaMode: 'mixto',
+    valenciaMode: 'mixto', selectedTopic: 'TODOS',
     valenciaViewType: 'quiz',
     studySubjectId: 'valencia',
     valenciaStudyCat: 'dias',
@@ -1762,7 +1787,62 @@ document.addEventListener('DOMContentLoaded', function () {
         } else {
           setMsg('La frase correcta es: "' + target + '"', false);
         }
+      
+  function ensureTopicSelectorBar(mod) {
+    const playView = document.getElementById('view-play');
+    if (!playView) return;
+    let bar = document.getElementById('dynamic-topic-selector-bar');
+    if (!bar) {
+      bar = document.createElement('div');
+      bar.id = 'dynamic-topic-selector-bar';
+      bar.className = 'topic-selector-bar';
+      const qBox = playView.querySelector('.question-box') || playView.firstElementChild;
+      if (qBox && qBox.parentNode) {
+        qBox.parentNode.insertBefore(bar, qBox);
+      } else {
+        playView.prepend(bar);
+      }
+    }
+
+    if (state.playMode !== 'subject' || !mod) {
+      bar.style.display = 'none';
+      return;
+    }
+
+    const topics = Array.isArray(mod.topics) && mod.topics.length
+      ? mod.topics
+      : Array.from(new Set((mod.questions || []).map(function (q) { return q.t; }).filter(Boolean)));
+
+    if (!topics.length) {
+      bar.style.display = 'none';
+      return;
+    }
+
+    bar.style.display = 'flex';
+    const options = [{ value: 'TODOS', label: '🎲 Aleatorio (todos los temas)' }].concat(
+      topics.map(function (t) { return { value: t, label: '📌 ' + t }; })
+    );
+
+    bar.innerHTML = '';
+    options.forEach(function (opt) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'topic-chip' + (state.selectedTopic === opt.value ? ' active' : '');
+      btn.textContent = opt.label;
+      btn.addEventListener('click', function () {
+        state.selectedTopic = opt.value;
+        ensureTopicSelectorBar(mod);
+        if (typeof startSubjectSession === 'function') {
+          startSubjectSession(mod.id);
+        } else if (typeof renderQuestion === 'function') {
+          renderQuestion();
+        }
       });
+      bar.appendChild(btn);
+    });
+  }
+
+});
       return;
     }
 

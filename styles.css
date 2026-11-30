@@ -1238,3 +1238,42 @@ body {
   transform: translateX(-50%) translateY(0);
 }
 
+
+/* =========================================================================
+   C. MEDI (VALENCIÀ) Y SELECTOR DE TEMA / ALEATORIO
+   ========================================================================= */
+.bg-cmedi {
+  background: linear-gradient(135deg, #10b981, #047857);
+  color: #ffffff;
+}
+
+.topic-selector-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 10px 0 14px;
+  align-items: center;
+}
+
+.topic-chip {
+  padding: 7px 13px;
+  border-radius: 999px;
+  border: 2px solid var(--border, #cbd5e1);
+  background: #ffffff;
+  color: #1e293b;
+  font-weight: 800;
+  font-size: 0.82rem;
+  cursor: pointer;
+  transition: all 0.12s ease;
+}
+
+.topic-chip:hover {
+  border-color: #0284c7;
+}
+
+.topic-chip.active {
+  background: #0284c7;
+  border-color: #0369a1;
+  color: #ffffff;
+  box-shadow: 0 2px 0 #075985;
+}
