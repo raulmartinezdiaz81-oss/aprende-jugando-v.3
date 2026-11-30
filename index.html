@@ -82,11 +82,11 @@
         <button type="button" class="hero-mode-card mode-subjects-quick" id="card-quick-subjects">
           <div class="hero-top">
             <div class="hero-emoji">🎒</div>
-            <span class="hero-pill">10 Asignaturas</span>
+            <span class="hero-pill">11 Asignaturas</span>
           </div>
           <div>
             <h2 class="hero-title">Elegir Asignatura</h2>
-            <p class="hero-desc">Mates, Lengua, Valencià, Inglés, Lectura, C. Medio, Música, Plástica, E. Física y Religión.</p>
+            <p class="hero-desc">Mates, Las Horas, Lengua, Valencià, Inglés, Lectura, C. Medio, Música, Plástica, E. Física y Religión.</p>
           </div>
         </button>
 
@@ -109,6 +109,17 @@
           <div>
             <h2 class="hero-title">Repaso de Valencià (Días, Meses, Estaciones y Vocabulario)</h2>
             <p class="hero-desc">Estudia en castellano y valenciano con opción de ocultar resultados igual que en las tablas.</p>
+          </div>
+        </button>
+
+        <button type="button" class="hero-mode-card" id="card-quick-hours" onclick="window.location.href='asignaturas/las-horas.html'" style="background: linear-gradient(135deg, #bae6fd 0%, #7dd3fc 100%); color: #0c4a6e;">
+          <div class="hero-top">
+            <div class="hero-emoji">🕒</div>
+            <span class="hero-pill">Analógico · Digital · Voz</span>
+          </div>
+          <div>
+            <h2 class="hero-title">Las Horas y Relojes</h2>
+            <p class="hero-desc">Aprende las horas con audio, relojes originales, tiempo real y el juego de parar el segundero.</p>
           </div>
         </button>
 
@@ -137,7 +148,7 @@
     </section>
 
     <!-- =================================================================== -->
-    <!-- VISTA 2: ELEGIR ASIGNATURA (LAS 10 DE 3º PRIMARIA)                  -->
+    <!-- VISTA 2: ELEGIR ASIGNATURA (LAS DE 3º PRIMARIA)                     -->
     <!-- =================================================================== -->
     <section id="view-subjects" class="view">
       <div class="subjects-grid" id="subjects-grid"></div>
@@ -501,7 +512,7 @@
   <div class="toast" id="toast">Mensaje</div>
 
   <!-- ===================================================================== -->
-  <!-- CARGA MODULAR DE LAS 10 ASIGNATURAS + VÍDEOS + JUEGOS + MOTOR       -->
+  <!-- CARGA MODULAR DE LAS ASIGNATURAS + VÍDEOS + JUEGOS + MOTOR           -->
   <!-- ===================================================================== -->
   <script>
     window.ASIGNATURAS_MODULOS = {};
@@ -542,6 +553,36 @@
   <script src="app.js"></script>
 
   <script>
+    // Añadir automáticamente la tarjeta de "Las Horas" dentro de la pestaña Asignaturas
+    // cuando app.js termine de pintar #subjects-grid
+    window.addEventListener('DOMContentLoaded', function () {
+      const subjectsGrid = document.getElementById('subjects-grid');
+      if (!subjectsGrid) return;
+
+      const injectHoursCard = function () {
+        if (document.getElementById('subject-card-las-horas')) return;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.id = 'subject-card-las-horas';
+        btn.className = 'subject-card';
+        btn.style.background = 'linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%)';
+        btn.style.borderColor = '#38bdf8';
+        btn.innerHTML = `
+          <div class="subject-emoji" style="font-size:2.1rem;">🕒</div>
+          <div class="subject-name" style="font-weight:900; color:#0c4a6e;">Las Horas</div>
+          <div class="subject-sub" style="font-size:0.76rem; color:#0369a1; font-weight:700;">Analógico, digital, voz y juegos</div>
+        `;
+        btn.addEventListener('click', function () {
+          window.location.href = 'asignaturas/las-horas.html';
+        });
+        subjectsGrid.appendChild(btn);
+      };
+
+      injectHoursCard();
+      const obs = new MutationObserver(injectHoursCard);
+      obs.observe(subjectsGrid, { childList: true });
+    });
+
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', function () {
         navigator.serviceWorker.register('sw.js').catch(function () {});

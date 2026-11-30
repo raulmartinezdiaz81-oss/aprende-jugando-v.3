@@ -1187,6 +1187,34 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
+  window.addEventListener('storage', function (e) {
+    if (e.key === STORAGE_KEY) {
+      loadProfile();
+      updateHeaderUI();
+      if (state.activeTab === 'points') renderPointsView();
+      if (state.activeTab === 'subjects') renderSubjectsGrid();
+    }
+  });
+
+  window.addEventListener('focus', function () {
+    loadProfile();
+    updateHeaderUI();
+    if (state.activeTab === 'points') renderPointsView();
+    if (state.activeTab === 'subjects') renderSubjectsGrid();
+  });
+
+  if ('BroadcastChannel' in window) {
+    const bc = new BroadcastChannel('aprende_jugando_puntos_sync');
+    bc.onmessage = function (ev) {
+      if (ev && ev.data && ev.data.type === 'SCORE_UPDATED') {
+        loadProfile();
+        updateHeaderUI();
+        if (state.activeTab === 'points') renderPointsView();
+        if (state.activeTab === 'subjects') renderSubjectsGrid();
+      }
+    };
+  }
+
   loadProfile();
   updateHeaderUI();
   initMatesToolbar();
