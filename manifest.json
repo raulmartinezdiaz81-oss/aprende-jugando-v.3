@@ -1,24 +1,24 @@
 {
   "name": "Aprende Jugando · 3º Primaria",
-  "short_name": "AprendeJugando",
-  "description": "Repaso y juegos educativos de 3º de Primaria para practicar asignaturas y vocabulario.",
+  "short_name": "Aprende Jugando",
+  "description": "Mundo de aprendizaje de 3º de primaria: colegio, Aprende con Jimena, horas, dinero, vestidor y ciudad 3D.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#0b1020",
-  "theme_color": "#00f2ff",
-  "orientation": "portrait-primary",
+  "background_color": "#aee3ff",
+  "theme_color": "#38b6f6",
   "icons": [
     {
-      "src": "icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png"
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
     },
     {
-      "src": "icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png"
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
     }
   ]
 }
-
