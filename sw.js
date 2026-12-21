@@ -4,8 +4,8 @@
    El progreso vive en localStorage y no depende de esta caché.
    La red tiene límite de tiempo: si se cuelga, se sirve la copia
    guardada en vez de dejar la pantalla de carga puesta. */
-const CACHE_NAME = "aprende-jugando-nuevo-v5";
-const CORE = ["./", "./index.html", "./app.js?v=5", "./styles.css?v=5", "./manifest.json", "./icon.svg", "./contenido.json"];
+const CACHE_NAME = "aprende-jugando-nuevo-v6";
+const CORE = ["./", "./index.html", "./app.js?v=6", "./styles.css?v=6", "./manifest.json", "./icon.svg", "./contenido.json"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
